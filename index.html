@@ -3,30 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <title>موقعي الأول</title>
+
 <style>
 body {
-  
-  background-image: url("background.png");
-  background-size: cover;
-background-position: center;
-
+  background: linear-gradient(135deg, #090979, #000000, #240046);
   color: white;
   text-align: center;
+  font-family: Arial;
   padding-top: 100px;
-  font-size: 25px;
+  min-height: 100vh;
+  background-size: 400% 400%;
+  animation: moveBackground 10s ease infinite;
 }
+
+h1 {
+  color: cyan;
+  text-shadow: 0 0 15px cyan;
+}
+
 button {
-  background: white;
-  color: blue;
+  background: cyan;
+  color: black;
   padding: 15px 30px;
   border: none;
+  border-radius: 25px;
+  font-size: 20px;
+  box-shadow: 0 0 15px cyan;
+}
+
+img {
   border-radius: 15px;
-  font-size: 22px;
+  box-shadow: 0 0 20px cyan;
+}
+
+@keyframes moveBackground {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 </style>
 </head>
+
 <body>
-<a href="page2.html"><button>اضغط هنا</button></a>
+
+<h1>مرحبا بيك في عالمي ❤️</h1>
+
+<img src="akon.png" width="150">
+
+<br><br>
+
+<a href="page2.html">
+<button>اكتشف موقعي ❤️</button>
+</a>
+
+<br><br>
+
+<audio controls loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
 
 </body>
 </html>
