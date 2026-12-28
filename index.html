@@ -63,11 +63,27 @@ button:hover {
   color: white;
   display: none;
 }
+  .stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(cyan 1px, transparent 1px);
+  background-size: 50px 50px, 90px 90px;
+  animation: moveStars 20s linear infinite;
+}
+
+@keyframes moveStars {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 500px 500px, -500px 300px; }
+  }
 </style>
 </head>
 
 <body>
-
+<div class="stars"></div>
   <div class="container">
     <button onclick="document.getElementById('message').style.display='none'">
 BACK ↩️
