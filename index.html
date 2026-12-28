@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Dark World</title>
+<title>GLOBAL STORE</title>
 
 <style>
 * {
@@ -12,119 +13,192 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(135deg,#000,#090979,#240046);
+  background: #080d18;
   color: white;
-  font-family: Arial;
-  text-align: center;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  font-family: Arial, sans-serif;
 }
 
-.container {
-  padding: 30px;
+header {
+  background: #101a2d;
+  padding: 22px 12px;
+  text-align: center;
+  border-bottom: 2px solid cyan;
+}
+
+header h1 {
+  color: cyan;
+  margin: 0;
+  letter-spacing: 3px;
+}
+
+header p {
+  color: #bbb;
+}
+
+.search {
+  padding: 20px;
+  text-align: center;
+}
+
+input {
   width: 90%;
   max-width: 400px;
+  padding: 13px;
+  border-radius: 25px;
   border: 1px solid cyan;
-  border-radius: 20px;
-  background: rgba(0,0,0,0.65);
-  box-shadow: 0 0 30px #00ffff55;
+  background: #172238;
+  color: white;
 }
 
-h1 {
+h2 {
+  text-align: center;
   color: cyan;
-  text-shadow: 0 0 20px cyan;
 }
 
-p {
-  color: #ccc;
-  font-size: 18px;
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 15px;
+}
+
+.product {
+  background: #142039;
+  border: 1px solid #263c5e;
+  border-radius: 15px;
+  padding: 12px;
+  text-align: center;
+}
+
+.product img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product h3 {
+  font-size: 16px;
+}
+
+.price {
+  color: cyan;
+  font-weight: bold;
 }
 
 button {
-  button {
-  animation: glow 2s infinite alternate;
-}
-
-@keyframes glow {
-  from {
-    box-shadow: 0 0 5px cyan;
-  }
-  to {
-    box-shadow: 0 0 30px cyan, 0 0 50px blue;
-  }
-}
-  background: transparent;
-  color: cyan;
-  border: 1px solid cyan;
-  padding: 13px 25px;
-  border-radius: 12px;
-  font-size: 17px;
-  cursor: pointer;
-  box-shadow: 0 0 15px cyan;
-}
-
-button:hover {
   background: cyan;
-  color: black;
+  color: #07111f;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-#message {
-  margin-top: 25px;
-  color: white;
-  display: none;
-  animation: appear 1s ease;
-}
-  .stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background-image:
-    radial-gradient(white 1px, transparent 1px),
-    radial-gradient(cyan 1px, transparent 1px);
-  background-size: 50px 50px, 90px 90px;
-  animation: moveStars 20s linear infinite;
+.cart {
+  margin: 20px;
+  padding: 20px;
+  background: #142039;
+  border-radius: 15px;
+  text-align: center;
 }
 
-@keyframes moveStars {
-  from { background-position: 0 0, 0 0; }
-  to { background-position: 500px 500px, -500px 300px; }
-  }
-  @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  }
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+}
 </style>
 </head>
 
 <body>
-<div class="stars"></div>
-  <div class="container">
-    <button onclick="document.getElementById('message').style.display='none'">
-BACK ↩️
-    </button>
-<h1>WELCOME 🖤</h1>
-<p>عالمك الخاص يبدأ من هنا...</p>
 
-<button onclick="showMessage()">ENTER MY WORLD</button>
+<header>
+  <h1>GLOBAL STORE 🌍</h1>
+  <p>Discover the world of shopping</p>
+</header>
 
-<div id="message">
-  <h2>🖤</h2>
-  <p>موش كل شيء ظاهر هو الحقيقة...</p>
+<div class="search">
+  <input type="text" id="search"
+  placeholder="Search products..."
+  oninput="searchProducts()">
 </div>
+
+<h2>OUR PRODUCTS</h2>
+
+<div class="products" id="products">
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400">
+    <h3>Luxury Watch</h3>
+    <p class="price">$49.99</p>
+    <button onclick="addToCart('Luxury Watch',49.99)">Add to cart</button>
+  </div>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400">
+    <h3>Headphones</h3>
+    <p class="price">$29.99</p>
+    <button onclick="addToCart('Headphones',29.99)">Add to cart</button>
+  </div>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400">
+    <h3>Sport Shoes</h3>
+    <p class="price">$59.99</p>
+    <button onclick="addToCart('Sport Shoes',59.99)">Add to cart</button>
+  </div>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400">
+    <h3>Camera</h3>
+    <p class="price">$89.99</p>
+    <button onclick="addToCart('Camera',89.99)">Add to cart</button>
+  </div>
+
 </div>
+
+<div class="cart">
+  <h2>🛒 YOUR CART</h2>
+  <p id="count">Products: 0</p>
+  <p id="total">Total: $0.00</p>
+  <div id="items"></div>
+</div>
+
+<footer>
+  GLOBAL STORE © 2026
+  <p>Shopping without borders 🌍</p>
+</footer>
 
 <script>
-function showMessage() {
-  document.getElementById("message").style.display = "block";
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+  cart.push({name, price});
+  total += price;
+
+  document.getElementById("count").innerText =
+    "Products: " + cart.length;
+
+  document.getElementById("total").innerText =
+    "Total: $" + total.toFixed(2);
+
+  document.getElementById("items").innerHTML =
+    cart.map(item => "<p>" + item.name +
+    " - $" + item.price.toFixed(2) + "</p>").join("");
+}
+
+function searchProducts() {
+  let value = document.getElementById("search").value.toLowerCase();
+  let products = document.querySelectorAll(".product");
+
+  products.forEach(product => {
+    product.style.display =
+      product.innerText.toLowerCase().includes(value)
+      ? "block" : "none";
+  });
 }
 </script>
 
