@@ -103,7 +103,25 @@ button {
   border-radius: 15px;
   text-align: center;
 }
+<div class="cart">
+  <h2>🌍 CHECKOUT</h2>
 
+  <input id="customerName" placeholder="Your full name">
+  <br><br>
+
+  <input id="customerEmail" type="email" placeholder="Your email">
+  <br><br>
+
+  <input id="customerCountry" placeholder="Your country">
+  <br><br>
+
+  <input id="customerAddress" placeholder="Your address">
+  <br><br>
+
+  <button onclick="checkout()">PLACE ORDER</button>
+
+  <p id="orderMessage"></p>
+</div>
 footer {
   text-align: center;
   padding: 25px;
@@ -200,6 +218,25 @@ function searchProducts() {
       ? "block" : "none";
   });
 }
+  function checkout() {
+  let name = document.getElementById("customerName").value;
+  let email = document.getElementById("customerEmail").value;
+  let country = document.getElementById("customerCountry").value;
+  let address = document.getElementById("customerAddress").value;
+
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  if (!name || !email || !country || !address) {
+    alert("Please complete all fields!");
+    return;
+  }
+
+  document.getElementById("orderMessage").innerText =
+    "Thank you " + name + "! Your order details are ready.";
+  }
 </script>
 
 </body>
