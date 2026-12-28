@@ -74,6 +74,7 @@ button:hover {
   margin-top: 25px;
   color: white;
   display: none;
+  animation: appear 1s ease;
 }
   .stars {
   position: fixed;
@@ -90,6 +91,16 @@ button:hover {
 @keyframes moveStars {
   from { background-position: 0 0, 0 0; }
   to { background-position: 500px 500px, -500px 300px; }
+  }
+  @keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
   }
 </style>
 </head>
