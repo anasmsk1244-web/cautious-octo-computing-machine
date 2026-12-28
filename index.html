@@ -2,64 +2,89 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
-<title>موقعي الأول</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dark World</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: linear-gradient(135deg, #090979, #000000, #240046);
-  color: white;
-  text-align: center;
-  font-family: Arial;
-  padding-top: 100px;
+  margin: 0;
   min-height: 100vh;
-  background-size: 400% 400%;
-  animation: moveBackground 10s ease infinite;
+  background: linear-gradient(135deg,#000,#090979,#240046);
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  padding: 30px;
+  width: 90%;
+  max-width: 400px;
+  border: 1px solid cyan;
+  border-radius: 20px;
+  background: rgba(0,0,0,0.65);
+  box-shadow: 0 0 30px #00ffff55;
 }
 
 h1 {
   color: cyan;
-  text-shadow: 0 0 15px cyan;
+  text-shadow: 0 0 20px cyan;
+}
+
+p {
+  color: #ccc;
+  font-size: 18px;
 }
 
 button {
-  background: cyan;
-  color: black;
-  padding: 15px 30px;
-  border: none;
-  border-radius: 25px;
-  font-size: 20px;
+  background: transparent;
+  color: cyan;
+  border: 1px solid cyan;
+  padding: 13px 25px;
+  border-radius: 12px;
+  font-size: 17px;
+  cursor: pointer;
   box-shadow: 0 0 15px cyan;
 }
 
-img {
-  border-radius: 15px;
-  box-shadow: 0 0 20px cyan;
+button:hover {
+  background: cyan;
+  color: black;
 }
 
-@keyframes moveBackground {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+#message {
+  margin-top: 25px;
+  color: white;
+  display: none;
 }
 </style>
 </head>
 
 <body>
 
-<h1>مرحبا بيك في عالمي ❤️</h1>
+<div class="container">
+<h1>WELCOME 🖤</h1>
+<p>عالمك الخاص يبدأ من هنا...</p>
 
-<img src="akon.png" width="150">
+<button onclick="showMessage()">ENTER MY WORLD</button>
 
-<br><br>
+<div id="message">
+  <h2>🖤</h2>
+  <p>موش كل شيء ظاهر هو الحقيقة...</p>
+</div>
+</div>
 
-<a href="page2.html">
-<button>اكتشف موقعي ❤️</button>
-</a>
+<script>
+function showMessage() {
+  document.getElementById("message").style.display = "block";
+}
+</script>
 
-<br><br>
-
-<audio controls loop>
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
 </body>
 </html>
